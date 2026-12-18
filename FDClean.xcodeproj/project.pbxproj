@@ -1,0 +1,497 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FD0100010000000000000001 /* FDCleanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200010000000000000001 /* FDCleanApp.swift */; };
+		FD0100020000000000000001 /* PhotoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200020000000000000001 /* PhotoModels.swift */; };
+		FD0100030000000000000001 /* FormatUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200030000000000000001 /* FormatUtils.swift */; };
+		FD0100040000000000000001 /* ImageMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200040000000000000001 /* ImageMetrics.swift */; };
+		FD0100050000000000000001 /* DuplicateClusterer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200050000000000000001 /* DuplicateClusterer.swift */; };
+		FD0100060000000000000001 /* PhotoClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200060000000000000001 /* PhotoClassifier.swift */; };
+		FD0100070000000000000001 /* LocalPhotoAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200070000000000000001 /* LocalPhotoAnalyzer.swift */; };
+		FD0100080000000000000001 /* PhotoLibraryDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200080000000000000001 /* PhotoLibraryDataSource.swift */; };
+		FD0100090000000000000001 /* SettingsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200090000000000000001 /* SettingsRepository.swift */; };
+		FD0100100000000000000001 /* PhotoCleanRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200100000000000000001 /* PhotoCleanRepository.swift */; };
+		FD0100110000000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200110000000000000001 /* Theme.swift */; };
+		FD0100120000000000000001 /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200120000000000000001 /* MainViewModel.swift */; };
+		FD0100130000000000000001 /* CommonComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200130000000000000001 /* CommonComponents.swift */; };
+		FD0100140000000000000001 /* FullscreenPhotoViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200140000000000000001 /* FullscreenPhotoViewer.swift */; };
+		FD0100150000000000000001 /* PermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200150000000000000001 /* PermissionView.swift */; };
+		FD0100160000000000000001 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200160000000000000001 /* DashboardView.swift */; };
+		FD0100170000000000000001 /* CategoryReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200170000000000000001 /* CategoryReviewView.swift */; };
+		FD0100180000000000000001 /* QuickSwipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200180000000000000001 /* QuickSwipeView.swift */; };
+		FD0100190000000000000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200190000000000000001 /* SettingsView.swift */; };
+		FD0100200000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD0200200000000000000001 /* Assets.xcassets */; };
+		FD0100220000000000000001 /* LocalEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD0200220000000000000001 /* LocalEngineTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FD0900010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FD0800010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD0500010000000000000001;
+			remoteInfo = FDClean;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		FD0200000000000000000001 /* FDClean.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FDClean.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD0200000000000000000002 /* FDCleanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FDCleanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD0200010000000000000001 /* FDCleanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FDCleanApp.swift; sourceTree = "<group>"; };
+		FD0200020000000000000001 /* PhotoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoModels.swift; sourceTree = "<group>"; };
+		FD0200030000000000000001 /* FormatUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatUtils.swift; sourceTree = "<group>"; };
+		FD0200040000000000000001 /* ImageMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageMetrics.swift; sourceTree = "<group>"; };
+		FD0200050000000000000001 /* DuplicateClusterer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateClusterer.swift; sourceTree = "<group>"; };
+		FD0200060000000000000001 /* PhotoClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoClassifier.swift; sourceTree = "<group>"; };
+		FD0200070000000000000001 /* LocalPhotoAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhotoAnalyzer.swift; sourceTree = "<group>"; };
+		FD0200080000000000000001 /* PhotoLibraryDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryDataSource.swift; sourceTree = "<group>"; };
+		FD0200090000000000000001 /* SettingsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsRepository.swift; sourceTree = "<group>"; };
+		FD0200100000000000000001 /* PhotoCleanRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCleanRepository.swift; sourceTree = "<group>"; };
+		FD0200110000000000000001 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		FD0200120000000000000001 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		FD0200130000000000000001 /* CommonComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonComponents.swift; sourceTree = "<group>"; };
+		FD0200140000000000000001 /* FullscreenPhotoViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenPhotoViewer.swift; sourceTree = "<group>"; };
+		FD0200150000000000000001 /* PermissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionView.swift; sourceTree = "<group>"; };
+		FD0200160000000000000001 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		FD0200170000000000000001 /* CategoryReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryReviewView.swift; sourceTree = "<group>"; };
+		FD0200180000000000000001 /* QuickSwipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSwipeView.swift; sourceTree = "<group>"; };
+		FD0200190000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FD0200200000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FD0200210000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FD0200220000000000000001 /* LocalEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalEngineTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FD0300010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0300020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		FD0400000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				FD0400010000000000000001 /* FDClean */,
+				FD0400020000000000000001 /* FDCleanTests */,
+				FD0400990000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FD0400010000000000000001 /* FDClean */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200010000000000000001 /* FDCleanApp.swift */,
+				FD0200200000000000000001 /* Assets.xcassets */,
+				FD0200210000000000000001 /* Info.plist */,
+				FD0400100000000000000001 /* Domain */,
+				FD0400200000000000000001 /* Data */,
+				FD0400300000000000000001 /* UI */,
+			);
+			path = FDClean;
+			sourceTree = "<group>";
+		};
+		FD0400020000000000000001 /* FDCleanTests */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200220000000000000001 /* LocalEngineTests.swift */,
+			);
+			path = FDCleanTests;
+			sourceTree = "<group>";
+		};
+		FD0400100000000000000001 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				FD0400110000000000000001 /* Models */,
+				FD0400120000000000000001 /* Engine */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		FD0400110000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200020000000000000001 /* PhotoModels.swift */,
+				FD0200030000000000000001 /* FormatUtils.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FD0400120000000000000001 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200040000000000000001 /* ImageMetrics.swift */,
+				FD0200050000000000000001 /* DuplicateClusterer.swift */,
+				FD0200060000000000000001 /* PhotoClassifier.swift */,
+				FD0200070000000000000001 /* LocalPhotoAnalyzer.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		FD0400200000000000000001 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200080000000000000001 /* PhotoLibraryDataSource.swift */,
+				FD0200090000000000000001 /* SettingsRepository.swift */,
+				FD0200100000000000000001 /* PhotoCleanRepository.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		FD0400300000000000000001 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				FD0400310000000000000001 /* Theme */,
+				FD0400320000000000000001 /* State */,
+				FD0400330000000000000001 /* Components */,
+				FD0400340000000000000001 /* Screens */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		FD0400310000000000000001 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200110000000000000001 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		FD0400320000000000000001 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200120000000000000001 /* MainViewModel.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		FD0400330000000000000001 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200130000000000000001 /* CommonComponents.swift */,
+				FD0200140000000000000001 /* FullscreenPhotoViewer.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		FD0400340000000000000001 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200150000000000000001 /* PermissionView.swift */,
+				FD0200160000000000000001 /* DashboardView.swift */,
+				FD0200170000000000000001 /* CategoryReviewView.swift */,
+				FD0200180000000000000001 /* QuickSwipeView.swift */,
+				FD0200190000000000000001 /* SettingsView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		FD0400990000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FD0200000000000000000001 /* FDClean.app */,
+				FD0200000000000000000002 /* FDCleanTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FD0500010000000000000001 /* FDClean */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD0700020000000000000001 /* Build configuration list for PBXNativeTarget "FDClean" */;
+			buildPhases = (
+				FD0600010000000000000001 /* Sources */,
+				FD0300010000000000000001 /* Frameworks */,
+				FD0600020000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FDClean;
+			productName = FDClean;
+			productReference = FD0200000000000000000001 /* FDClean.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FD0500020000000000000001 /* FDCleanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD0700030000000000000001 /* Build configuration list for PBXNativeTarget "FDCleanTests" */;
+			buildPhases = (
+				FD0600030000000000000001 /* Sources */,
+				FD0300020000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FD0900020000000000000001 /* PBXTargetDependency */,
+			);
+			name = FDCleanTests;
+			productName = FDCleanTests;
+			productReference = FD0200000000000000000002 /* FDCleanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FD0800010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FD0500010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					FD0500020000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = FD0500010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = FD0700010000000000000001 /* Build configuration list for PBXProject "FDClean" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				en,
+				Base,
+			);
+			mainGroup = FD0400000000000000000001;
+			productRefGroup = FD0400990000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD0500010000000000000001 /* FDClean */,
+				FD0500020000000000000001 /* FDCleanTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FD0600020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD0100200000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FD0600010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD0100010000000000000001 /* FDCleanApp.swift in Sources */,
+				FD0100020000000000000001 /* PhotoModels.swift in Sources */,
+				FD0100030000000000000001 /* FormatUtils.swift in Sources */,
+				FD0100040000000000000001 /* ImageMetrics.swift in Sources */,
+				FD0100050000000000000001 /* DuplicateClusterer.swift in Sources */,
+				FD0100060000000000000001 /* PhotoClassifier.swift in Sources */,
+				FD0100070000000000000001 /* LocalPhotoAnalyzer.swift in Sources */,
+				FD0100080000000000000001 /* PhotoLibraryDataSource.swift in Sources */,
+				FD0100090000000000000001 /* SettingsRepository.swift in Sources */,
+				FD0100100000000000000001 /* PhotoCleanRepository.swift in Sources */,
+				FD0100110000000000000001 /* Theme.swift in Sources */,
+				FD0100120000000000000001 /* MainViewModel.swift in Sources */,
+				FD0100130000000000000001 /* CommonComponents.swift in Sources */,
+				FD0100140000000000000001 /* FullscreenPhotoViewer.swift in Sources */,
+				FD0100150000000000000001 /* PermissionView.swift in Sources */,
+				FD0100160000000000000001 /* DashboardView.swift in Sources */,
+				FD0100170000000000000001 /* CategoryReviewView.swift in Sources */,
+				FD0100180000000000000001 /* QuickSwipeView.swift in Sources */,
+				FD0100190000000000000001 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0600030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD0100220000000000000001 /* LocalEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FD0900020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD0500010000000000000001 /* FDClean */;
+			targetProxy = FD0900010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		FD0700110000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FD0700120000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FD0700210000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FDClean/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fd.clean;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FD0700220000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FDClean/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fd.clean;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		FD0700310000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fd.clean.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FDClean.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FDClean";
+			};
+			name = Debug;
+		};
+		FD0700320000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fd.clean.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FDClean.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FDClean";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FD0700010000000000000001 /* Build configuration list for PBXProject "FDClean" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD0700110000000000000001 /* Debug */,
+				FD0700120000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FD0700020000000000000001 /* Build configuration list for PBXNativeTarget "FDClean" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD0700210000000000000001 /* Debug */,
+				FD0700220000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FD0700030000000000000001 /* Build configuration list for PBXNativeTarget "FDCleanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD0700310000000000000001 /* Debug */,
+				FD0700320000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FD0800010000000000000001 /* Project object */;
+}
