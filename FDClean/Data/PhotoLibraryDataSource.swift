@@ -99,15 +99,15 @@ final class PhotoLibraryDataSource {
 
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.deleteAssets(assets as NSFastEnumeration)
+                PHAssetChangeRequest.deleteAssets(assets as NSArray)
             }
             let deletedIds = Set(assets.map(\.localIdentifier))
             let freedBytes = photos
                 .filter { deletedIds.contains($0.id) }
                 .reduce(Int64(0)) { $0 + $1.sizeBytes }
             return .movedToRecentlyDeleted(deletedIds: deletedIds, freedBytes: freedBytes)
-        } catch let error as NSError {
-            if error.domain == PHPhotosErrorDomain && error.code == PHPhotosError.userCancelled.rawValue {
+        } catch {
+            if let photosError = error as? PHPhotosError, photosError.code == .userCancelled {
                 return .cancelled
             }
             return .failed("No se pudo mover a Eliminado recientemente: \(error.localizedDescription)")

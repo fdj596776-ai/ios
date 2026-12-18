@@ -4,8 +4,8 @@ struct FullscreenPhotoViewer: View {
     let analyzedPhoto: AnalyzedPhoto
     let isSelected: Bool
     let isBestShot: Bool
-    let onToggleSelect: () -> Unit
-    let onDismiss: () -> Unit
+    let onToggleSelect: () -> Void
+    let onDismiss: () -> Void
 
     @State private var scale: CGFloat = 1.0
     @State private var lastScale: CGFloat = 1.0

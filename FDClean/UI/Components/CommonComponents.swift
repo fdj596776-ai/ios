@@ -189,8 +189,8 @@ struct EmptyStateCard: View {
 
 struct SafeTrashConfirmationSheet: View {
     let photos: [PhotoItem]
-    let onConfirm: () -> Unit
-    let onCancel: () -> Unit
+    let onConfirm: () -> Void
+    let onCancel: () -> Void
 
     private var totalBytes: Int64 {
         photos.reduce(0) { $0 + $1.sizeBytes }
@@ -263,7 +263,7 @@ struct SafeTrashConfirmationSheet: View {
 
 struct CleanupSummarySheet: View {
     let summary: CleanupSummary
-    let onDismiss: () -> Unit
+    let onDismiss: () -> Void
 
     var body: some View {
         let countText = summary.trashedCount == 1 ? "1 foto" : "\(summary.trashedCount) fotos"
