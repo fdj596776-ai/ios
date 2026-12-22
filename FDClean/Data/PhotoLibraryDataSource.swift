@@ -33,15 +33,16 @@ final class PhotoLibraryDataSource {
         mapStatus(PHPhotoLibrary.authorizationStatus(for: .readWrite))
     }
 
-    /// Requests read/write photo library access using the callback API invoked from Main Thread
-    /// so iOS reliably presents the system permission sheet across iOS 16–26.
+    /// Requests read/write photo library access off the main thread and returns status on Main Thread.
     func requestPermission(completion: @escaping (LibraryPermissionState) -> Void) {
-        DispatchQueue.main.async {
-            let current = PHPhotoLibrary.authorizationStatus(for: .readWrite)
-            if current != .notDetermined {
+        let current = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        if current != .notDetermined {
+            DispatchQueue.main.async {
                 completion(self.mapStatus(current))
-                return
             }
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
             PHPhotoLibrary.requestAuthorization(for: .readWrite) { newStatus in
                 DispatchQueue.main.async {
                     completion(self.mapStatus(newStatus))

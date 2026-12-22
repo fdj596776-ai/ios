@@ -81,7 +81,7 @@ final class MainViewModel: ObservableObject {
     init(repository: PhotoCleanRepository = PhotoCleanRepository()) {
         self.repository = repository
         self.settings = repository.loadSettings()
-        self.permissionState = repository.libraryDataSource.currentPermissionState()
+        // Defer PhotoKit status check until .onAppear so PhotoKit isn't touched before UIWindowScene is active
     }
 
     func refreshPermissionStatus() {
@@ -111,6 +111,28 @@ final class MainViewModel: ObservableObject {
         }
 
         isRequestingPermission = true
+
+        // Safety watchdog: never leave the button stuck forever if iOS suppresses the prompt
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 6_000_000_000)
+            guard let self, self.isRequestingPermission else { return }
+            let latest = self.repository.libraryDataSource.currentPermissionState()
+            self.isRequestingPermission = false
+            self.permissionState = latest
+            if latest == .authorizedFull || latest == .authorizedLimited {
+                if !self.scanResult.hasBeenScanned && !self.isScanning {
+                    self.startGalleryScan()
+                }
+            } else {
+                let hasPlistKey = Bundle.main.object(forInfoDictionaryKey: "NSPhotoLibraryUsageDescription") != nil
+                self.showToast(
+                    hasPlistKey
+                        ? "iOS no respondió (\(latest.statusLabel)). Toca «Abrir Ajustes» o reinicia el iPhone."
+                        : "Falta clave de privacidad en Info.plist."
+                )
+            }
+        }
+
         repository.libraryDataSource.requestPermission { [weak self] status in
             Task { @MainActor in
                 guard let self else { return }
@@ -121,9 +143,7 @@ final class MainViewModel: ObservableObject {
                         self.startGalleryScan()
                     }
                 } else if status == .denied || status == .restricted {
-                    self.showToast("Permiso denegado. Puedes activarlo en Ajustes → FD Clean → Fotos.")
-                } else {
-                    self.showToast("iOS no mostró el aviso. Toca «Abrir Ajustes» para activar Fotos.")
+                    self.showToast("Permiso denegado. Actívalo en Ajustes → FD Clean → Fotos.")
                 }
             }
         }

@@ -140,6 +140,7 @@ struct PermissionView: View {
                 Text(subtitle)
                     .font(.footnote)
                     .foregroundColor(FDTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }

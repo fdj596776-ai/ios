@@ -26,7 +26,6 @@ private final class OnceContinuation<T>: @unchecked Sendable {
 /// cooperative thread pool and the UI thread are never starved or frozen.
 final class LocalPhotoAnalyzer {
 
-    private let imageManager = PHCachingImageManager()
     private let thumbTargetSize = CGSize(width: 220, height: 220)
     private let concurrencyLimit = 4
 
@@ -166,7 +165,8 @@ final class LocalPhotoAnalyzer {
             // 100% local & offline: reads cached device thumbnail without iCloud network traffic
             options.isNetworkAccessAllowed = false
 
-            imageManager.requestImage(
+            // Use PHImageManager.default() lazily only after Photos permission is granted
+            PHImageManager.default().requestImage(
                 for: asset,
                 targetSize: thumbTargetSize,
                 contentMode: .aspectFit,
