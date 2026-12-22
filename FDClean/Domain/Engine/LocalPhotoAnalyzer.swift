@@ -2,13 +2,32 @@ import Foundation
 import Photos
 import UIKit
 
-/// Fast, memory-safe thumbnail analyzer tuned for iPhone 11 (A13 Bionic, 4 GB RAM).
-/// Uses PHImageManager with `isNetworkAccessAllowed = false` (100% local, zero iCloud traffic)
-/// and `autoreleasepool` per thumbnail to keep memory usage flat.
+/// Thread-safe guard ensuring a CheckedContinuation is resumed at most once even if
+/// PHImageManager invokes its callback multiple times.
+private final class OnceContinuation<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<T, Never>?
+
+    init(_ continuation: CheckedContinuation<T, Never>) {
+        self.continuation = continuation
+    }
+
+    func resume(returning value: T) {
+        lock.lock()
+        let cont = continuation
+        continuation = nil
+        lock.unlock()
+        cont?.resume(returning: value)
+    }
+}
+
+/// Fast, non-blocking thumbnail analyzer tuned for iPhone 11 (A13 Bionic, 4 GB RAM).
+/// Uses true asynchronous PHImageManager calls (`isSynchronous = false`) so Swift's
+/// cooperative thread pool and the UI thread are never starved or frozen.
 final class LocalPhotoAnalyzer {
 
     private let imageManager = PHCachingImageManager()
-    private let thumbTargetSize = CGSize(width: 240, height: 240)
+    private let thumbTargetSize = CGSize(width: 220, height: 220)
     private let concurrencyLimit = 4
 
     func analyze(
@@ -41,7 +60,12 @@ final class LocalPhotoAnalyzer {
                 nextIndex += 1
                 group.addTask { [self] in
                     try Task.checkCancellation()
-                    return self.analyzeSingle(asset: entry.asset, item: entry.item, settings: settings, now: now)
+                    return await self.analyzeSingleAsync(
+                        asset: entry.asset,
+                        item: entry.item,
+                        settings: settings,
+                        now: now
+                    )
                 }
             }
 
@@ -70,7 +94,12 @@ final class LocalPhotoAnalyzer {
                     nextIndex += 1
                     group.addTask { [self] in
                         try Task.checkCancellation()
-                        return self.analyzeSingle(asset: entry.asset, item: entry.item, settings: settings, now: now)
+                        return await self.analyzeSingleAsync(
+                            asset: entry.asset,
+                            item: entry.item,
+                            settings: settings,
+                            now: now
+                        )
                     }
                 }
             }
@@ -105,41 +134,46 @@ final class LocalPhotoAnalyzer {
         return finalResult
     }
 
-    private func analyzeSingle(
+    private func analyzeSingleAsync(
         asset: PHAsset,
         item: PhotoItem,
         settings: ScanSettings,
         now: Date
-    ) -> AnalyzedPhoto? {
-        autoreleasepool {
-            let options = PHImageRequestOptions()
-            options.isSynchronous = true
-            options.deliveryMode = .fastFormat
-            options.resizeMode = .fast
-            // 100% local & offline: never fetch from iCloud network
-            options.isNetworkAccessAllowed = false
-
-            var decodedCGImage: CGImage?
-            imageManager.requestImage(
-                for: asset,
-                targetSize: thumbTargetSize,
-                contentMode: .aspectFit,
-                options: options
-            ) { image, _ in
-                decodedCGImage = image?.cgImage
-            }
-
-            guard let cgImage = decodedCGImage,
-                  let metrics = ImageMetrics.analyze(cgImage: cgImage, maxDim: 160) else {
+    ) async -> AnalyzedPhoto? {
+        guard let image = await loadLocalThumbnail(for: asset) else {
+            return nil
+        }
+        return autoreleasepool {
+            guard let metrics = ImageMetrics.analyze(uiImage: image, maxDim: 160) else {
                 return nil
             }
-
             return PhotoClassifier.classify(
                 photo: item,
                 metrics: metrics,
                 settings: settings,
                 now: now
             )
+        }
+    }
+
+    private func loadLocalThumbnail(for asset: PHAsset) async -> UIImage? {
+        await withCheckedContinuation { rawContinuation in
+            let once = OnceContinuation(rawContinuation)
+            let options = PHImageRequestOptions()
+            options.isSynchronous = false
+            options.deliveryMode = .fastFormat
+            options.resizeMode = .fast
+            // 100% local & offline: reads cached device thumbnail without iCloud network traffic
+            options.isNetworkAccessAllowed = false
+
+            imageManager.requestImage(
+                for: asset,
+                targetSize: thumbTargetSize,
+                contentMode: .aspectFit,
+                options: options
+            ) { image, _ in
+                once.resume(returning: image)
+            }
         }
     }
 }

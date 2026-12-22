@@ -40,6 +40,7 @@ final class MainViewModel: ObservableObject {
     private let repository: PhotoCleanRepository
 
     @Published var permissionState: LibraryPermissionState = .notDetermined
+    @Published var isRequestingPermission: Bool = false
     @Published var scanProgress: ScanProgress = ScanProgress()
     @Published var scanResult: ScanResult = ScanResult()
     @Published var settings: ScanSettings
@@ -88,19 +89,41 @@ final class MainViewModel: ObservableObject {
         let current = repository.libraryDataSource.currentPermissionState()
         permissionState = current
         if (current == .authorizedFull || current == .authorizedLimited) &&
-            (previous == .notDetermined || previous == .denied) &&
+            (previous != .authorizedFull && previous != .authorizedLimited) &&
             !scanResult.hasBeenScanned && !isScanning {
             startGalleryScan()
         }
     }
 
     func requestPhotoPermission() {
-        Task {
-            let status = await repository.libraryDataSource.requestPermission()
-            permissionState = status
-            if status == .authorizedFull || status == .authorizedLimited {
-                if !scanResult.hasBeenScanned && !isScanning {
-                    startGalleryScan()
+        let current = repository.libraryDataSource.currentPermissionState()
+        if current == .authorizedFull || current == .authorizedLimited {
+            permissionState = current
+            if !scanResult.hasBeenScanned && !isScanning {
+                startGalleryScan()
+            }
+            return
+        }
+        if current == .denied || current == .restricted {
+            permissionState = current
+            showToast("Habilita el permiso de Fotos en Ajustes → FD Clean.")
+            return
+        }
+
+        isRequestingPermission = true
+        repository.libraryDataSource.requestPermission { [weak self] status in
+            Task { @MainActor in
+                guard let self else { return }
+                self.isRequestingPermission = false
+                self.permissionState = status
+                if status == .authorizedFull || status == .authorizedLimited {
+                    if !self.scanResult.hasBeenScanned && !self.isScanning {
+                        self.startGalleryScan()
+                    }
+                } else if status == .denied || status == .restricted {
+                    self.showToast("Permiso denegado. Puedes activarlo en Ajustes → FD Clean → Fotos.")
+                } else {
+                    self.showToast("iOS no mostró el aviso. Toca «Abrir Ajustes» para activar Fotos.")
                 }
             }
         }

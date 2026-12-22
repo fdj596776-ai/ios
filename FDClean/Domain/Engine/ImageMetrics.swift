@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import UIKit
 
 /// Pure on-device image analysis metrics (Laplacian variance, brightness stats, 64-bit dHash).
 enum ImageMetrics {
@@ -15,6 +16,30 @@ enum ImageMetrics {
         let sharpnessScore: Float
         let brightness: BrightnessStats
         let dHash: UInt64
+    }
+
+    /// Analyzes any UIImage (including CGImage-backed and CIImage/IOSurface-backed images on iOS).
+    static func analyze(uiImage: UIImage, maxDim: Int = 160) -> RawImageMetrics? {
+        if let cgImage = uiImage.cgImage {
+            return analyze(cgImage: cgImage, maxDim: maxDim)
+        }
+        let size = uiImage.size
+        guard size.width >= 3 && size.height >= 3 else { return nil }
+        let maxSide = max(size.width, size.height)
+        let scale = maxSide > CGFloat(maxDim) ? (CGFloat(maxDim) / maxSide) : 1.0
+        let targetSize = CGSize(
+            width: max(3, (size.width * scale).rounded()),
+            height: max(3, (size.height * scale).rounded())
+        )
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1.0
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: targetSize, format: format)
+        let rendered = renderer.image { _ in
+            uiImage.draw(in: CGRect(origin: .zero, size: targetSize))
+        }
+        guard let cgImage = rendered.cgImage else { return nil }
+        return analyze(cgImage: cgImage, maxDim: maxDim)
     }
 
     /// Downscales a CGImage into a lightweight grayscale buffer (max 160px on longest side)

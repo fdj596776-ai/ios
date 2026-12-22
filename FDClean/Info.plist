@@ -24,6 +24,8 @@
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>FD Clean analiza tus fotos 100% en tu iPhone (sin conexión a internet) para detectar fotos borrosas, duplicados, capturas viejas y tomas oscuras, y mover a Eliminado recientemente solo las que confirmes.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>FD Clean necesita acceso a tu fototeca para organizar y mover de forma segura a Eliminado recientemente las fotos que selecciones.</string>
 	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

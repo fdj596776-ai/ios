@@ -3,6 +3,7 @@ import UIKit
 
 struct PermissionView: View {
     let permissionState: LibraryPermissionState
+    let isRequesting: Bool
     let onRequestPermission: () -> Void
 
     var body: some View {
@@ -35,7 +36,7 @@ struct PermissionView: View {
                 .foregroundColor(FDTheme.textSecondary)
                 .padding(.top, 6)
 
-            Spacer().frame(height: 28)
+            Spacer().frame(height: 24)
 
             VStack(spacing: 12) {
                 featureRow(
@@ -60,13 +61,18 @@ struct PermissionView: View {
 
             Spacer()
 
-            VStack(spacing: 12) {
-                if permissionState == .denied {
-                    Text("El acceso a Fotos fue denegado. Puedes habilitarlo desde Ajustes → FD Clean → Fotos.")
-                        .font(.footnote)
-                        .foregroundColor(FDTheme.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
+            VStack(spacing: 10) {
+                if permissionState == .denied || permissionState == .restricted {
+                    Text(
+                        permissionState == .restricted
+                            ? "El acceso a Fotos está restringido por Tiempo en pantalla o políticas del iPhone."
+                            : "El acceso a Fotos fue denegado. Habilítalo en Ajustes → FD Clean → Fotos → Acceso total."
+                    )
+                    .font(.footnote)
+                    .foregroundColor(FDTheme.dangerRed)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 4)
 
                     Button(action: openAppSettings) {
                         Label("Abrir Ajustes del iPhone", systemImage: "gearshape")
@@ -76,17 +82,38 @@ struct PermissionView: View {
                             .frame(height: 54)
                             .background(FDTheme.brandPrimary)
                             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                 } else {
                     Button(action: onRequestPermission) {
-                        Text("Permitir acceso a Fotos")
-                            .font(.headline)
-                            .foregroundColor(Color(hex: 0x061B36))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 54)
-                            .background(FDTheme.brandPrimary)
-                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        HStack(spacing: 10) {
+                            if isRequesting {
+                                ProgressView()
+                                    .tint(Color(hex: 0x061B36))
+                            }
+                            Text(isRequesting ? "Solicitando permiso..." : "Permitir acceso a Fotos")
+                                .font(.headline)
+                                .foregroundColor(Color(hex: 0x061B36))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 54)
+                        .background(FDTheme.brandPrimary)
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    .disabled(isRequesting)
+
+                    Button(action: openAppSettings) {
+                        Text("¿No aparece el aviso? Abrir Ajustes del iPhone")
+                            .font(.footnote.weight(.medium))
+                            .foregroundColor(FDTheme.textSecondary)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 40)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .padding(.bottom, 12)

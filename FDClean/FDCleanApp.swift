@@ -28,6 +28,7 @@ private struct RootContainerView: View {
             if !viewModel.hasLibraryAccess {
                 PermissionView(
                     permissionState: viewModel.permissionState,
+                    isRequesting: viewModel.isRequestingPermission,
                     onRequestPermission: viewModel.requestPhotoPermission
                 )
             } else {
