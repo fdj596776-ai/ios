@@ -1,0 +1,27 @@
+workflows:
+  build-fd-clean-ios:
+    name: Build FD Clean iOS (.ipa)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned Release app for iPhone (arm64)
+        script: |
+          xcodebuild build \
+            -project FDClean.xcodeproj \
+            -scheme FDClean \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Package unsigned .ipa
+        script: |
+          mkdir -p build/ipa/Payload
+          cp -R build/Build/Products/Release-iphoneos/FDClean.app build/ipa/Payload/
+          cd build/ipa
+          zip -r FDClean-iOS.ipa Payload
+    artifacts:
+      - build/ipa/FDClean-iOS.ipa
